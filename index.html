@@ -44,7 +44,7 @@ a:hover{color:var(--rose);}
 strong,b{color:var(--snow);font-weight:500;}
 img{max-width:100%;display:block;}
 
-.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1300;background:var(--alpenglow);box-shadow:0 0 12px rgba(196,154,74,.55);}
+.progress{display:none;} /* v58: the page-scroll line doubled up with the nav rail + day gondola */
 .topnav{position:fixed;top:0;left:0;right:0;z-index:1100;
   display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:11px clamp(16px,4vw,46px);
@@ -13384,7 +13384,7 @@ more:['Tickets only appear about 4 PM MT the day before the show, so they cannot
       lodging:  {label:'Lodging',     img:'media/emb_055878c2f4.webp', hook:'Four mountains from the great room. Who sleeps where.', short:'The house, room by room'},
       ski:      {label:'Ski Plan',    img:'media/d4_highlands_1.webp', hook:'Four ski days, three mountains, skis that move for you.', short:'Passes, lessons, rentals'},
       itinerary:{label:'Day by Day',  img:'media/d1_banner.webp',      hook:'Eight days, hour by hour.',                            short:'Eight days, hour by hour'},
-      dining:   {label:'Restaurants', img:'media/rest_casatua.webp',   hook:'Six nights out — four booked, two still to book.', short:'Six nights out'},
+      dining:   {label:'Restaurants', img:'media/rest_casatua.webp',   hook:'Seven nights out — six booked, Matsuhisa still to book.', short:'Seven nights out'},
       valley:   {label:'Map',         img:'media/d0_canyon_1.webp',    hook:'Every stop on one map, Denver to Red Mountain.',       short:'Every stop, one map'},
       outfits:  {label:'Outfits',     img:'media/d1_snowmass_2.webp',  hook:'What to wear each day, from slopes to Matsuhisa.',     short:'What to wear each day'},
       packing:  {label:'Packing',     img:'media/d3_tlazy7_2.webp',    hook:'The cold-weather checklist. Sleds give you a helmet only.', short:'The checklist'},
