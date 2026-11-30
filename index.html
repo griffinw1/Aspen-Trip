@@ -227,7 +227,8 @@ body.dark .map-chip.active .cd,body.dark .map-chip.active{color:#10202c;}
 .restcard{display:grid;grid-template-columns:0.92fr 1.1fr;gap:0;background:var(--glass);border:1px solid var(--glass-line);border-radius:9px;overflow:hidden;box-shadow:0 16px 40px -28px var(--ink-shadow);}
 .restcard .ph{position:relative;min-height:230px;cursor:zoom-in;overflow:hidden;}
 /* v53: tall cards (wine/Beli) stretched the photo into a narrow sliver — keep it a fixed 4:5 frame that rides along while you read */
-@media (min-width:1101px){.restcard{overflow:clip;align-items:start}.restcard .ph,.restcard .ph.mph{align-self:start;aspect-ratio:4/5;min-height:0;position:sticky;top:84px}}
+@media (min-width:1101px){.restcard{overflow:clip;align-items:stretch}.restcard .ph,.restcard .ph.mph{align-self:stretch;min-height:460px;position:relative;top:auto}}
+.rc-more{margin-top:14px;border-top:1px dashed var(--glass-line);padding-top:10px}.rc-more>summary{cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);list-style:none}.rc-more>summary::-webkit-details-marker{display:none}.rc-more>summary::after{content:" +"}.rc-more[open]>summary::after{content:" \2212"}.rc-more>.rl-info{margin-top:10px}
 .restcard .ph .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1) contrast(1.02) brightness(.98);transition:transform .8s ease;}
 .restcard .ph:hover .bg{transform:scale(1.05);}
 .restcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0) 62%,rgba(255,255,255,.45));}
@@ -4944,7 +4945,7 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill" href="tel:+19709206331">Call (970) 920-6331</a>
       <a class="rl-pill rl-wear" href="#outfits" data-outfit="wildfig">What to wear →</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Dinner Wed&ndash;Sun, 6&ndash;9 PM (Sunday Dec 27 is an open night). Winter season opens Nov 20.</dd>
       <dt>Dress</dt><dd>&ldquo;Aspen casual&rdquo;: no posted dress code. Nice jeans and a sweater or button-up are fine; it is the Little Nell, so lean polished.</dd>
       <dt>Book</dt><dd><strong>Booked</strong>: table for 6, Sun Dec 27, 7:30 PM. Changes: (970) 920-6331 or element47@thelittlenell.com.</dd>
@@ -4952,7 +4953,7 @@ body.gated .wh-fab{display:none;}
       <dt>Tips</dt><dd>Order starters and mains together and tell the server you have a 9:15 hard stop for a 9:30 show. Belly Up is a 3-minute walk. A 22% service charge is added automatically for 6 or more. Cancelling inside 48 hours (or not showing) is. The wine list runs 600+ labels: ask the sommelier for one bottle per course.</dd>
   
       <dt>Wine</dt><dd class="rl-wine"><span class="rl-wine-plan">With only 1h45 before the concert, order 3 bottles at most: Champagne Pol Roger to toast arrival, then 1–2 reds that are ready to drink now. Budget about of wine before the service charge.</span><ul class="rl-wine-list"><li><b>Start</b> Pol Roger Brut Réserve NV &middot; <span class="rl-wine-px">(list)</span><br><i>This is a classic, well-known Champagne with nothing odd about it, so it suits both the parents and the 20-somethings. It works as an arrival toast and pairs well with the opening courses. It's also one of the best-value big-house Champagnes on a list where most bottles cost.</i></li><li><b>Main</b> Alain Graillot Crozes-Hermitage 2022 &middot; <span class="rl-wine-px">(list)</span><br><i>This is a juicy, peppery Syrah from a cult producer, and it's one of the best values on this list. It has enough body for lamb and the Wellington without being a heavy Napa-style wine. It drinks well young, so it needs no decanting, which matters with the 9:15 departure.</i></li><li><b>Main</b> Witness Wines 'Second Witness' Pinot Noir, Witness Tree Vineyard 2023 &middot; <span class="rl-wine-px">(list)</span><br><i>This is a lighter, lower-alcohol red, which is easier on everyone at 8,000 ft on arrival night. It's a crowd-pleaser for anyone who finds Syrah too much. It also goes with the truffle pasta and the bouillabaisse, so it can be the only red if you want just 2 bottles.</i></li><li><b>By the glass</b> Louis Michel Chablis 1er Cru Montmains (alt. white instead of Champagne) 2024 &middot; <span class="rl-wine-px">(list)</span><br><i>This is unoaked, steely Chardonnay that fits the tartare and bouillabaisse perfectly. Choose it over the Champagne if the group would rather start with a still white. Louis Michel ferments only in stainless steel, so it's clean and safe for almost any palate.</i></li><li><b>Splurge</b> Domaine Jean-Louis Chave Sélection 'Farconnet' Hermitage 2019 &middot; <span class="rl-wine-px">(list)</span><br><i>This is the step-up from the Graillot: Hermitage from the region's most famous family at a fair price for Hermitage. Ask them to pour it into a carafe as soon as it's ordered, and it'll be open enough by the mains. If you'd rather splurge on bubbles, have Krug Grande Cuvée by the glass ( / 5 oz) at the toast instead.</i></li></ul><span class="rl-wine-ask"><b>Tell the sommelier:</b> Say this to the sommelier: 'We're six, we have a hard stop at 9:15 for a show, and we'd like a Champagne to start and a red that's drinking now with no long decant. We were thinking Pol Roger and the Graillot Crozes, around a bottle. Anything you're more excited about at that price?' If anyone wants to skip the bubbles, the by-the-glass list is strong: Foillard Beaujolais-Villages Marsannay Chablis.</span></dd>
-</dl>
+</dl></details>
         </div>
       </div>
     </div>
@@ -4975,7 +4976,7 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill" href="tel:+19709207277">Call (970) 920-7277</a>
       <a class="rl-pill rl-wear" href="#outfits" data-outfit="casatua">What to wear →</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Open now (no Oct–Dec closure). Dinner nightly. <em class="rl-unv">(unverified: exact hours; third-party listings show about 5–9 PM or later)</em></dd>
       <dt>Dress</dt><dd>Dressy Aspen Italian. No ripped jeans, hoodies, sleeveless tops (men) or sandals (men). After 4 PM, no sportswear, shorts (men) or caps. Jackets encouraged for men.</dd>
       <dt>Order</dt><dd>Burrata with pappa al pomodoro · Pici cacio e pepe or the tagliatelle with porcini &amp; black truffle · Bone-in veal Milanese or whole grilled branzino <em class="rl-unv">(from Casa Tua&rsquo;s official Aspen menu)</em></dd>
@@ -4983,7 +4984,7 @@ body.gated .wh-fab{display:none;}
       <dt>Tips</dt><dd>Parties of 6+ get a 20% gratuity added automatically. · 2-hour table: order mains reasonably promptly. · Arrive within 15 minutes or the table may be released.</dd>
   
       <dt>Wine</dt><dd class="rl-wine"><span class="rl-wine-plan">Order 3–4 bottles: something sparkling or a crisp Italian white with the crudo and antipasti, then two Italian reds, one lighter (Langhe Nebbiolo or Chianti Classico) and one bigger (Barbaresco or Brunello) for the veal chop and steaks.</span><ul class="rl-wine-list"><li><b>Start</b> Franciacorta Brut (e.g. Ca' del Bosco or Bellavista), or a Friulano / Etna Bianco NV / current &middot; <span class="rl-wine-px">(estimate, list not published)</span><br><i>Franciacorta is Italy's Champagne-method sparkling wine and more interesting than Prosecco. Friulano or Etna Bianco is the still alternative, and both are bright enough for the raw-fish starters.</i></li><li><b>Main</b> Langhe Nebbiolo or Chianti Classico Riserva from a top grower recent (2020–2022) &middot; <span class="rl-wine-px">(estimate)</span><br><i>These are medium-bodied, savory reds that pair with pasta, and nobody at the table will find them too heavy. Nebbiolo is the classic match for truffle and porcini.</i></li><li><b>Main</b> Barbaresco (e.g. Produttori del Barbaresco) or Brunello di Montalcino 2017–2020 (ask what's drinking well) &middot; <span class="rl-wine-px">(estimate)</span><br><i>This is the serious red of the night for the Milanese veal chop, the ribeye and the lamb. Produttori del Barbaresco is the value benchmark if they carry it.</i></li><li><b>Splurge</b> Barolo from a classic house (e.g. Bartolo Mascarello, G. Rinaldi, Vietti), with some age 2013–2016 &middot; <span class="rl-wine-px">+ (estimate)</span><br><i>Only order this if the group is enjoying itself and wants a moment. Older Barolo with black truffle is about as good as an Italian pairing gets. Ask for a carafe at the start, since there's time on this night.</i></li></ul><span class="rl-wine-ask"><b>Tell the sommelier:</b> Say: 'Six of us, a mix of ages, no wine snobs. We'd like an Italian sparkling or crisp white to start, then a Nebbiolo-based red for the pastas and something bigger for the veal chop and steaks. We're thinking about a bottle. What's drinking best right now?' Then ask: 'Do you have Produttori del Barbaresco or a Langhe Nebbiolo by the glass?'</span> <em class="rl-unv">(estimates: the restaurant doesn&rsquo;t publish its bottle list)</em></dd>
-</dl>
+</dl></details>
 </div>
       </div>
     </div>
@@ -5005,7 +5006,7 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill" href="tel:+19709251566">Call (970) 925-1566</a>
       <a class="rl-pill rl-wear" href="#outfits" data-outfit="frenchalpine">What to wear →</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Open for the winter season (reopened Nov 25). Dinner hours aren't posted. <em class="rl-unv">(unverified)</em></dd>
       <dt>Dress</dt><dd>Cozy, candlelit Alpine chalet: smart casual, sweaters welcome. <em class="rl-unv">(unverified: no dress code posted)</em></dd>
       <dt>Order</dt><dd>Cheese fondue ('liquid Swiss gold'), 2-person minimum per pot, so order 3 pots for 6 · Soupe à l'oignon gratinée · Escargots en brioche, or the steak tartare</dd>
@@ -5013,7 +5014,7 @@ body.gated .wh-fab{display:none;}
       <dt>Tips</dt><dd>Entrance is downstairs at Hopkins &amp; Mill. · Parties up to 6 have a 24-hour cancellation policy, and a per-person fee applies inside 24 hours or for a no-show. A 7th guest moves you to the 48-hour policy.</dd>
   
       <dt>Wine</dt><dd class="rl-wine"><span class="rl-wine-plan">Order 3 bottles of Alpine white with the fondue or raclette (Savoie Jacquère first, then Petite Arvine or Jura Savagnin), plus one light Alpine red for anyone who wants red. This is the cheapest wine night of the trip, at about.</span><ul class="rl-wine-list"><li><b>Start</b> Domaine Partagé 'Cricri' Jacquère, Chignin 2024 &middot; <span class="rl-wine-px">(list)</span><br><i>This is the fondue wine: crisp, low-alcohol and mountain-grown, and it cuts through melted cheese like it was made for it, which it was. It's light enough for 8,000 ft. Jean-François Quénard's Chignin 2022 at is the same idea if the Cricri is gone.</i></li><li><b>Main</b> Amigne de Vétroz Petite Arvine 2020 &middot; <span class="rl-wine-px">(list)</span><br><i>This is the Swiss bottle, a fun conversation piece since Swiss wine is rarely exported. It's fuller than Jacquère, with a salty, grapefruit finish that suits raclette and the richer dishes.</i></li><li><b>Splurge</b> Domaine du Pélican Savagnin Ouillé, Arbois 2021 &middot; <span class="rl-wine-px">(list)</span><br><i>The step-up is interesting rather than expensive. Jura Savagnin is the classic partner for Comté-style mountain cheese, and Pélican is owned by Burgundy's Marquis d'Angerville. The 'ouillé' style is fresh, not oxidative, so it isn't polarizing.</i></li><li><b>Main</b> Château Feuillet 'Fumin' 2023 &middot; <span class="rl-wine-px">(list)</span><br><i>This is the Alpine red for anyone who insists on red. It's peppery and medium-light, so it doesn't fight the cheese. A softer, fruitier option is Mee Godard 'Corcelette' Morgon 2021 at or Pernot Côte de Nuits-Villages 2023 at.</i></li><li><b>Toast</b> Huré Frères 'L'Invitation' Brut Champagne NV &middot; <span class="rl-wine-px">(list)</span><br><i>Order this only if there's something to toast; it's optional on the night before NYE. It's the cheapest full Champagne bottle on the list. Taittinger is also poured by the glass at.</i></li></ul><span class="rl-wine-ask"><b>Tell the sommelier:</b> Say: 'We're doing fondue and raclette. Can you start us with the Cricri Chignin and then take us through the high-elevation section, maybe the Petite Arvine or the Pélican Savagnin? And for the one or two red drinkers, something light like the Fumin.'</span></dd>
-</dl>
+</dl></details>
 </div>
       </div>
     </div>
@@ -5036,7 +5037,7 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill" href="tel:+19705446628">Call (970) 544-6628</a>
       <a class="rl-pill rl-wear" href="#outfits" data-outfit="matsuhisa">What to wear →</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Downstairs bar and dining room: daily 5:30 PM to close. Upstairs resumes nightly service Dec 11.</dd>
       <dt>Dress</dt><dd>Polished Aspen-chic. NYE crowd dresses up. <em class="rl-unv">(unverified: no dress code posted)</em></dd>
       <dt>Order</dt><dd>Omakase: the 8-course tasting, ordered from your server on the night (not available upstairs) · Broiled black cod with miso · Yellowtail sashimi with jalapeño, and rock shrimp tempura</dd>
@@ -5044,7 +5045,7 @@ body.gated .wh-fab{display:none;}
       <dt>Tips</dt><dd>Downstairs books 30 days out; upstairs only 2 days out. · Omakase is served family-style for 7 or more, so at 6 you get individual courses.</dd>
   
       <dt>Wine</dt><dd class="rl-wine"><span class="rl-wine-plan">Drink sake with the omakase (2 bottles of Nobu TK40, or 1 TK40 plus a step-up), then have one Champagne bottle held cold for midnight. Pace yourselves: dinner runs over 3 hours, at altitude, on NYE.</span><ul class="rl-wine-list"><li><b>Sake</b> Nobu TK40 Junmai Dai-Ginjo (Nobu's favorite) NV &middot; <span class="rl-wine-px">(500ml) bamboo carafe glass</span><br><i>This is dry, soft and crisp: the house sake built for this food and marked as Nobu's favorite on the list. It's an easy first sake for anyone new to it. Two 500ml bottles is plenty alongside a Champagne bottle later.</i></li><li><b>Splurge</b> Nobu YK35 Dai-Ginjo NV &middot; <span class="rl-wine-px">(720ml) carafe glass</span><br><i>This is the NYE step-up: more aromatic (melon, white flowers) and more polished. For a real blowout, the Hikari Junmai Dai-Ginjo (centrifuged) is for 720ml, but YK35 gives most of the experience at a third of the price.</i></li><li><b>Toast</b> Bollinger Brut (Special Cuvée) NV &middot; <span class="rl-wine-px">(list)</span><br><i>This is the midnight bottle: a big-name, rich, toasty Champagne at one of the lowest prices on the list. One bottle gives six people a proper toast glass, and Bollinger is a name everyone recognizes.</i></li><li><b>Toast</b> Billecart-Salmon Brut Rosé (step-up midnight bottle) NV &middot; <span class="rl-wine-px">(list)</span><br><i>This is the step-up for midnight: pink Champagne feels celebratory, and Billecart Rosé is the benchmark. Veuve Clicquot Rosé is the recognizable middle option.</i></li><li><b>By the glass</b> DuMol 'Wester Reach' Pinot Noir (by the glass, for red drinkers) 2023 &middot; <span class="rl-wine-px">/glass ( btl)</span><br><i>Someone (likely a parent) may want red with the wagyu or beef course. A glass or two beats a whole bottle on a night already heavy on sake and Champagne.</i></li></ul><span class="rl-wine-ask"><b>Tell the sommelier:</b> Say: 'We're doing omakase and staying through midnight. We'd like the TK40 to start, and maybe the YK35 later. Can you hold a bottle of the Bollinger, or the Billecart Rosé, on ice and pour it for us right at midnight?' Agree on the midnight pour when you order, since the staff will be slammed at 11:55.</span></dd>
-</dl>
+</dl></details>
 </div>
       </div>
     </div>
@@ -5125,7 +5126,7 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill" href="tel:+19709201893">Call (970) 920-1893</a>
       <a class="rl-pill rl-wear" href="#outfits" data-outfit="s316">What to wear →</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Dinner seven nights a week from 5:30 PM.</dd>
       <dt>Dress</dt><dd>Dark, clubby, red-velvet steakhouse. Dress up a notch. <em class="rl-unv">(unverified: no dress code posted)</em></dd>
       <dt>Order</dt><dd>Prime cowboy rib eye or bone-in filet (or the porterhouse for two) · Branding Iron onion rings · Lobster mac 'n' cheese or potato pavé with béarnaise; bread pudding for dessert</dd>
@@ -5133,7 +5134,7 @@ body.gated .wh-fab{display:none;}
       <dt>Tips</dt><dd>Getting home: High Mountain Taxi runs free from Rubey Park on Saturday nights. · Same owners as Wild Fig (CP Restaurant Group).</dd>
   
       <dt>Wine</dt><dd class="rl-wine"><span class="rl-wine-plan">Start with a glass of Laurent-Perrier for everyone (or 1 bottle of Champagne), then order 2 bottles of Napa Cabernet, or 1 Cab plus 1 Pinot for the lighter eaters. That's 3 bottles total.</span><ul class="rl-wine-list"><li><b>By the glass</b> Laurent-Perrier 'La Cuvée' Brut NV &middot; <span class="rl-wine-px">/glass (bar menu 05/13/26)</span><br><i>This is the closing-night toast. Six glasses is about the same as a bottle, and nobody is stuck with leftover bubbles.</i></li><li><b>By the glass</b> Groth Cabernet Sauvignon 2022 &middot; <span class="rl-wine-px">/glass (bar menu 05/13/26)</span><br><i>This is classic, polished Napa Cab that parents and 20-somethings alike will enjoy with steak. If the group likes it, a bottle of the same wine is the easy order (bottle price not published; probably estimate).</i></li><li><b>Main</b> Napa or Sonoma Cabernet at the sweet spot (e.g. Groth, Cru 29, or a Howell Mountain / Mount Veeder bottle) 2018–2021 &middot; <span class="rl-wine-px">(estimate, bottle list not published)</span><br><i>Cabernet is what the list is built around, and it suits the closing dinner. A few years of age means it's softer and ready now. Order two bottles of the same wine to keep it simple.</i></li><li><b>Main</b> Burgundy or Willamette Pinot Noir (e.g. Faiveley Mercurey, which they pour by the glass at As One Cru Pinot at/glass) 2021–2023 &middot; <span class="rl-wine-px">bottle (estimate)</span><br><i>This lighter red is for whoever orders the fish, elk or filet, or anyone feeling the trip's cumulative altitude.</i></li><li><b>Splurge</b> A mature Napa 'cult' Cab or a Barolo from the reserve pages 2010s &middot; <span class="rl-wine-px">(estimate)</span><br><i>This is the last-night splurge if the group wants one. Ask the sommelier which older bottle is the best value. Dom Pérignon 2015 is also poured by the glass at which makes an indulgent one-glass toast.</i></li></ul><span class="rl-wine-ask"><b>Tell the sommelier:</b> Say: 'Last night of our trip, six of us, mostly ordering ribeye and porterhouse. We'd like two bottles of a Napa Cab that's drinking well now, around plus a Pinot for a couple of people. What would you pour?'</span> <em class="rl-unv">(estimates: the restaurant doesn&rsquo;t publish its bottle list)</em></dd>
-</dl>
+</dl></details>
 </div>
       </div>
     </div>
@@ -5154,13 +5155,13 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill rl-book" href="https://www.sevenrooms.com/explore/pinecreekcookhouse/reservations/create/search/" target="_blank" rel="noopener">Book · SevenRooms</a>
       <a class="rl-pill" href="tel:+19709251044">Call (970) 925-1044</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Lunch and dinner, Wednesday through Sunday. Dinner check-in is 6:00 PM sharp, and the ski area doesn't open to dinner guests before 6.</dd>
       <dt>Dress</dt><dd>Backcountry cabin. Dress for an open sleigh at night: parka, boots, hat, gloves. <em class="rl-unv">(unverified: practical advice, not posted policy)</em></dd>
       <dt>Order</dt><dd>The four-course winter dinner (menu TBA)</dd>
       <dt>Book</dt><dd>SevenRooms, OpenTable or phone</dd>
       <dt>Tips</dt><dd>Holiday bookings (Dec 21–Jan 3) are final and 100% non-refundable. · Arrive by horse-drawn sleigh or by Nordic ski or snowshoe.</dd>
-  </dl>
+  </dl></details>
 </div>
       </div>
     </div>
@@ -5182,13 +5183,13 @@ body.gated .wh-fab{display:none;}
       <a class="rl-pill rl-book" href="https://www.opentable.com/r/bosq-reservations-aspen" target="_blank" rel="noopener">OpenTable</a>
       <a class="rl-pill" href="tel:+19707107299">Call (970) 710-7299</a>
   </div>
-  <dl class="rl-info">
+  <details class="rc-more"><summary>Hours, dress, wine &amp; tips</summary><dl class="rl-info">
       <dt>Hours</dt><dd>Seasonal closure Oct 4 – Dec 14; reopens Dec 15.</dd>
       <dt>Dress</dt><dd>Intimate, Michelin-listed tasting room. Smart, not stuffy. <em class="rl-unv">(unverified)</em></dd>
       <dt>Order</dt><dd>Chef's Choice 9+ course tasting · Sommelier pairing</dd>
       <dt>Book</dt><dd>OpenTable (not Tock anymore)</dd>
       <dt>Tips</dt><dd>Michelin-listed 2023–2026. Chef Barclay Dodge. · A service charge is added. See the menus page.</dd>
-  </dl>
+  </dl></details>
 </div>
       </div>
     </div>
