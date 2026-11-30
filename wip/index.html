@@ -17430,6 +17430,10 @@ body.dark .ag{--ag-ski:#E6C681;--ag-act:#7fb0c9;--ag-meal:#E9A08E;--ag-out:#b9a2
 .ag-tw .ag-av{min-width:22px;height:20px;font-size:10px;margin-right:3px}
 .ag-tbdn{color:var(--rose);font-style:italic}
 .ag-go{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--ag-ink);color:var(--ag-card);font:500 14px var(--sans);cursor:pointer}
+.ag-tools{display:none}
+.ag-flip{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--ag-line);background:var(--ag-card);color:var(--ag-ink);
+  font:500 13px var(--sans);cursor:pointer}
+.ag-flip[aria-pressed="true"]{background:var(--ag-ink);color:var(--ag-card);border-color:var(--ag-ink)}
 .ag-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--ag-muted)}
 .ag-hint-c{display:none}
 @media (hover:none),(pointer:coarse){.ag-hint-f{display:none}.ag-hint-c{display:inline}}
@@ -17476,6 +17480,48 @@ body.dark .ag{--ag-ski:#E6C681;--ag-act:#7fb0c9;--ag-meal:#E9A08E;--ag-out:#b9a2
   .ag-now em{top:3px;left:1px;font-size:8px;padding:1px 3px}
   .ag-free{height:26px;font-size:11.5px}
 }
+/* phones, Timeline mode: rows again, 60px per hour, scroll sideways */
+@media (max-width:600px){
+  .ag-tools{display:flex;justify-content:flex-end;margin:-4px 0 10px}
+  .ag{--ag-solid:#F7F1E4}
+  body.dark .ag{--ag-solid:#12263A}
+  .ag-tl .ag-scroll{overflow-x:auto;margin:0 -8px;padding:0 0 8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .ag-tl .ag-grid{display:flex;flex-direction:column;gap:4px;width:calc(52px + 1200px + 46px + 16px)}
+  .ag-tl .ag-axis,.ag-tl .ag-row{display:grid;grid-template-columns:52px minmax(0,1fr) 46px;gap:8px}
+  .ag-tl .ag-axis{height:18px}
+  .ag-tl .ag-dl{position:sticky;left:0;z-index:5;height:auto;min-height:46px;align-items:flex-start;padding:0 6px 0 10px;
+    background:var(--ag-solid);border-radius:0 10px 10px 0;box-shadow:6px 0 8px -6px var(--ink-shadow)}
+  .ag-tl .ag-axis .ag-dl{height:18px;min-height:0;box-shadow:none}
+  .ag-tl .ag-dl b{font-size:10px}
+  .ag-tl .ag-dl span{font-size:14px}
+  .ag-tl .ag-dl .ag-mo{display:none}
+  .ag-tl .ag-ticks{height:auto}
+  .ag-tl .ag-tk{left:calc(var(--s)*100%);right:auto;top:0;bottom:0;height:auto;width:0}
+  .ag-tl .ag-tk em{left:0;right:auto;transform:translateX(-50%);font-size:10.5px;line-height:18px}
+  .ag-tl .ag-tk.odd em{display:block}
+  .ag-tl .ag-tk:last-child em{display:none}
+  .ag-tl .ag-fh,.ag-tl .ag-free{position:sticky;right:0;z-index:5;background:var(--ag-solid);border-radius:10px 0 0 10px;box-shadow:-6px 0 8px -6px var(--ink-shadow)}
+  .ag-tl .ag-fh{height:18px;line-height:18px;font-size:9px}
+  .ag-tl .ag-free{height:auto;font-size:13px}
+  .ag-tl .ag-track{height:var(--h,46px)!important;border-radius:12px;background-image:repeating-linear-gradient(to right,var(--ag-line) 0 1px,transparent 1px calc(100% / 20))}
+  .ag-tl .ag-win,.ag-tl .ag-away{left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);right:auto;top:0;bottom:0;height:auto}
+  .ag-tl .ag-away em{writing-mode:horizontal-tb;padding:0 6px;font-size:11px}
+  .ag-tl .ag-b{padding:0 5px;border-radius:8px;
+    left:calc(var(--s)*100% + 1px);width:calc((var(--e) - var(--s))*100% - 2px);
+    top:calc(var(--l) / var(--n) * (100% - 6px) + 3px);height:calc((100% - 6px) / var(--n) - (var(--n) - 1) * 2px / var(--n));
+    box-shadow:inset 3px 0 0 var(--wc)}
+  .ag-tl .ag-b:hover,.ag-tl .ag-b.sel{box-shadow:inset 3px 0 0 var(--wc),0 0 0 2px var(--wc)}
+  .ag-tl .ag-b.c-house,.ag-tl .ag-b.opt{box-shadow:none}
+  .ag-tl .ag-b.cut{border-radius:8px 0 0 8px}
+  .ag-tl .ag-lab{flex-direction:row;gap:4px;white-space:nowrap}
+  .ag-tl .ag-lab i{font-size:12px}
+  .ag-tl .ag-lab b{font-size:11.5px;line-height:1.15}
+  .ag-tl .ag-b.star .ag-lab b::after{content:" \2605"}
+  .ag-tl .ag-b.star[data-fit$="ns"] .ag-lab b::after{content:none}
+  .ag-tl .ag-lab u{font-size:9.5px;padding:1px 4px}
+  .ag-tl .ag-now{left:calc(var(--s)*100%);right:auto;top:-1px;bottom:-1px;width:2px;height:auto;margin:0 0 0 -1px}
+  .ag-tl .ag-now em{top:0;left:3px}
+}
 @media (prefers-reduced-motion:reduce){.ag-car,.ag-b,.ag-chip{transition:none}.ag-b:active{transform:none}}
 </style>
 <script>/* v60 week grid: "The week, hour by hour" at the top of the Itinerary tab.
@@ -17489,6 +17535,7 @@ body.dark .ag{--ag-ski:#E6C681;--ag-act:#7fb0c9;--ag-meal:#E9A08E;--ag-out:#b9a2
    "Everyone" free = hours when all six are free at the same time. Flag p = personal routine (gym): only in that person's view.
    Data lives in DATA below (hand-kept in sync with the day panels; itinerary edits do NOT flow here automatically).
    Each block's ref = text in that day's .tl-title, used to jump to the stop. est:1 = end time is an estimate (tooltip shows ~).
+   Phones: '⇄ Timeline' flips to sideways-scrolling rows (60px/hour, sticky day labels); saved in 'aspenWeekGridMode'.
    Testing: ?now=2026-12-29T13:00 (Aspen time) shows the now line. Open/closed per device in localStorage 'aspenWeekGrid'. */
 (function(){
 var panel=document.getElementById('itinerary'); if(!panel) return;
@@ -17643,7 +17690,14 @@ function curView(){
 }
 function me(){var w=window.AspenWho&&AspenWho.get&&AspenWho.get();return w&&PPL[w]?w:null;}
 
-var M=null,VIEW='all';
+var M=null,VIEW='all',MODE=ls('aspenWeekGridMode')==='tl'?'tl':'v';
+var phone=matchMedia('(max-width:600px)');
+function scrollTl(){
+  var sc=$('.ag-scroll',det); if(!sc||MODE!=='tl'||!phone.matches) return;
+  var n=$('.ag-now',det), tr=$('.ag-track',det); if(!tr) return;
+  var x=n?n.getBoundingClientRect().left-tr.getBoundingClientRect().left-sc.clientWidth*0.3:pos(8*60)*tr.offsetWidth-8;
+  sc.scrollLeft=Math.max(0,x);
+}
 function render(){
   VIEW=curView(); M=model(VIEW);
   var total=M.reduce(function(t,r){return t+(r.home?0:r.free);},0), you=me();
@@ -17653,9 +17707,10 @@ function render(){
   h+='<div class="ag-in"><div class="ag-who" role="group" aria-label="Whose week">'+
     '<button type="button" class="ag-chip all" data-agv="all" aria-pressed="'+(VIEW==='all')+'">Everyone</button>'+
     ORDER.map(function(p){return '<button type="button" class="ag-chip" data-agv="'+p+'" aria-pressed="'+(VIEW===p)+'"><span class="ag-av">'+PPL[p][1]+'</span>'+PPL[p][0]+(p===you?' <em>(you)</em>':'')+'</button>';}).join('')+'</div>';
+  h+='<div class="ag-tools"><button type="button" class="ag-flip" data-agflip aria-pressed="'+(MODE==='tl')+'">'+(MODE==='tl'?'&#8645; Vertical':'&#8644; Timeline')+'</button></div>';
   h+='<div class="ag-legend" aria-hidden="true">'+Object.keys(CATS).map(function(k){return '<span class="ag-lg"><i class="ag-sw c-'+k+'"></i>'+CATS[k]+'</span>';}).join('')+
     '<span class="ag-lg"><i class="ag-sw c-tbd"></i>Not booked yet</span><span class="ag-lg"><i class="ag-sw c-free"></i>Free</span></div>';
-  h+='<div class="ag-body"><div class="ag-grid" role="list" aria-label="Time blocks per day">';
+  h+='<div class="ag-body"><div class="ag-scroll"><div class="ag-grid" role="list" aria-label="Time blocks per day">';
   h+='<div class="ag-axis" aria-hidden="true"><div class="ag-dl"></div><div class="ag-ticks">';
   for(var m=A0;m<=A1;m+=60) h+='<span class="ag-tk'+((m-A0)%120||m===A1?' odd':'')+'" style="--s:'+pos(m).toFixed(4)+'"><em>'+tickLab(m)+'</em></span>';
   h+='</div><div class="ag-fh">'+(VIEW==='all'?'Together':'Free')+'</div></div>';
@@ -17673,12 +17728,12 @@ function render(){
     });
     h+='</div><div class="ag-free'+(r.home?' home':'')+'" title="'+(r.home?'Travel day home':hrs(r.free)+(VIEW==='all'?' when all six are free':' free')+', 9 AM–11 PM')+'">'+(r.home?'—':'<b>'+hrs(r.free)+'</b>')+'</div></div>';
   });
-  h+='</div><div class="ag-tip" role="status" aria-live="polite" hidden></div></div>';
+  h+='</div></div><div class="ag-tip" role="status" aria-live="polite" hidden></div></div>';
   h+='<p class="ag-note">Mountain time. Free = 9 AM–11 PM with nothing booked; house time and optional plans count as free. '+
     (VIEW==='all'?'“Together” counts only the hours when all six are free at once; initials show who’s in a block when the group splits. ':'Showing only '+esc(PPL[VIEW][0])+'’s plans. ')+
     (VIEW==='all'?'Personal routines (Griffin’s gym) show only in that person’s view. ':'')+'~ means an estimated end time. <span class="ag-hint-f">Hover a block for details, click to jump to it.</span><span class="ag-hint-c">Tap a block for details, tap again to jump to it.</span></p></div>';
-  det.innerHTML=h;
-  mark(); nowLine(); requestAnimationFrame(fit);
+  det.innerHTML=h; det.classList.toggle('ag-tl',MODE==='tl');
+  mark(); nowLine(); requestAnimationFrame(function(){fit();scrollTl();});
 }
 
 /* labels: icon+label+who → label+who → icon+label → label → icon → nothing, whichever fits */
@@ -17749,6 +17804,7 @@ function openStop(id){
 }
 det.addEventListener('click',function(e){
   var g=e.target.closest('[data-aggo]');if(g){openStop(g.dataset.aggo);return;}
+  var f=e.target.closest('[data-agflip]');if(f){MODE=MODE==='tl'?'v':'tl';ls('aspenWeekGridMode',MODE);hideTip();render();return;}
   var v=e.target.closest('[data-agv]');if(v){pick=v.dataset.agv;hideTip();render();return;}
   var dl=e.target.closest('[data-agday]');if(dl){openDay(+dl.dataset.agday);var dn=$('.daynav');if(dn){var y=dn.getBoundingClientRect().top+window.pageYOffset-((($('.topnav')||{}).offsetHeight)||52);window.scrollTo({top:y,behavior:'smooth'});}return;}
   var b=e.target.closest('.ag-b');
