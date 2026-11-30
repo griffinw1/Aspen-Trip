@@ -4653,7 +4653,7 @@ body.gated .wh-fab{display:none;}
   <div class="daypanel" id="d2">
     <div class="daybanner"><div class="bg" style="background-image:url('../media/d2_banner.webp')"></div>
       <div class="wx-chip" title="Typical late-December conditions for the area — not a live forecast"><span class="wx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></span><span class="wx-t"><b>29&deg;</b><i>Bluebird</i></span></div><div class="label"><div class="ribbon">Day 2 &middot; Tuesday, December 29</div><h3>Aspen Mountain &middot; Ajax</h3><div class="theme">3,000 feet of vertical from downtown</div></div></div>
-    <p class="dayintro">Marcy and Stella&rsquo;s final lesson day. Griffin, Ben, and Marco (on his board) ride Ajax, which rises straight out of downtown. Dinner is an early Wild Fig at 6:15 &mdash; booked.</p>
+    <p class="dayintro">Marcy&rsquo;s final lesson day (Stella&rsquo;s was yesterday). Griffin, Ben, and Marco (on his board) ride Ajax, which rises straight out of downtown. Dinner is an early Wild Fig at 6:15 &mdash; booked.</p>
     <div class="timeline">
       <div class="tl gym-stop" data-wh="griffin"><div class="tl-time">6:30 AM</div><div class="tl-title">Gym &middot; ARC</div><p class="tl-body">Your 20&ndash;30 min lift at the <a href="https://www.aspenrecreation.com/aspen-recreation-center" target="_blank" rel="noopener">Aspen Recreation Center</a> (0861 Maroon Creek Rd, ~8 min from the house; weight room + cardio). Daily admission ~$35 &mdash; ask about a multi-visit punch card at the desk.</p><p class="tl-note">Opens 6 AM. Back by 7:30; pick up skis at FMS Downtown at 9.</p></div>
       <div class="tl"><div class="tl-time">8:30 AM</div><div class="tl-title">Marcy &rarr; Buttermilk &middot; Lesson #2</div><p class="tl-body">Marcy&rsquo;s second and final lesson, same instructor. By end of day she should be linking turns on greens &mdash; ready for the Day 6 family ski.</p><p class="tl-note">Stella finished her lesson yesterday &mdash; free to practice green runs at Buttermilk at her own pace or take an easy morning.</p><div class="media" data-m="d2_lesson"></div></div>
@@ -17309,6 +17309,467 @@ function boot(){
 if (B.classList.contains('gated')) W.addEventListener('aspen:enter', function(){ later(600, boot); }, {once:true}); else later(800, boot);
 
 W.AspenWild = {list:LIST.map(function(x){ return x.id; }), get total(){ return live().length; }, get found(){ return count(); }, play:play, force:force, section:section, dropLine:dropLine, ticket:ticket, _find:find};
+})();
+</script>
+
+<style>/* v60 week grid: "The week, hour by hour" (Itinerary tab, above the day tabs) */
+.ag-wrap{margin:6px auto 22px}
+.ag{--ag-ski:#A87D2E;--ag-act:#3F6E8C;--ag-meal:#9B2D2A;--ag-out:#6B4E8C;--ag-travel:#7E8B83;--ag-house:#1F4D38;
+  --ag-card:rgba(253,250,243,.9);--ag-card2:rgba(244,238,224,.72);--ag-line:rgba(176,138,62,.24);--ag-ink:#1b2a22;--ag-soft:#46544d;--ag-muted:#6E7C73;
+  background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 14px 34px -22px var(--ink-shadow);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:var(--sans);color:var(--ag-soft)}
+body.dark .ag-tip{background:#16293A}
+body.dark .ag{--ag-ski:#E6C681;--ag-act:#7fb0c9;--ag-meal:#E9A08E;--ag-out:#b9a2d8;--ag-travel:#86a0b0;--ag-house:#9fd0b6;
+  --ag-card:rgba(22,41,58,.94);--ag-card2:rgba(13,29,43,.7);--ag-line:rgba(201,160,90,.2);--ag-ink:#eaf1f7;--ag-soft:#bccdd9;--ag-muted:#86a0b0}
+.ag-sum{list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 18px;cursor:pointer;border-radius:20px}
+.ag-sum::-webkit-details-marker{display:none}
+.ag-sum:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ag-h{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ag-h small{font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.ag-h b{font:500 23px/1.1 var(--serif);color:var(--ag-ink)}
+.ag-tot{flex:none;font-size:13px;font-weight:400;color:var(--ag-soft);padding:6px 12px;border-radius:999px;background:var(--ag-card);border:1px solid var(--ag-line);white-space:nowrap}
+.ag-tot b{font-weight:600;color:var(--ag-house);font-variant-numeric:tabular-nums}
+.ag-car{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--ag-muted);transition:transform var(--dur-3) var(--ease-out)}
+.ag[open] .ag-car{transform:rotate(180deg)}
+.ag-in{padding:0 18px 16px}
+
+/* who chips */
+.ag-who{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ag-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px 4px 5px;border-radius:999px;border:1px solid var(--ag-line);background:var(--ag-card);
+  color:var(--ag-soft);font:400 13.5px var(--sans);cursor:pointer;transition:background var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
+.ag-chip.all{padding-left:12px}
+.ag-chip:hover{border-color:var(--gold)}
+.ag-chip[aria-pressed="true"]{background:var(--ag-ink);border-color:var(--ag-ink);color:var(--ag-card)}
+.ag-chip em{font-style:normal;font-size:11px;opacity:.7}
+.ag-av{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:999px;font:600 11px/1 var(--sans);letter-spacing:.02em;
+  background:var(--ag-card2);border:1px solid var(--ag-line);color:var(--ag-ink)}
+.ag-chip[aria-pressed="true"] .ag-av{background:var(--ag-card);color:var(--ag-ink);border-color:transparent}
+
+/* legend */
+.ag-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:12.5px;color:var(--ag-soft)}
+.ag-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ag-sw{display:inline-block;width:16px;height:12px;border-radius:4px;flex:none}
+.c-ski{--wc:var(--ag-ski)} .c-act{--wc:var(--ag-act)} .c-meal{--wc:var(--ag-meal)} .c-out{--wc:var(--ag-out)} .c-travel{--wc:var(--ag-travel)} .c-house{--wc:var(--ag-house)}
+.ag-sw.c-ski,.ag-sw.c-act,.ag-sw.c-meal,.ag-sw.c-out,.ag-sw.c-travel{background:color-mix(in srgb,var(--wc) 30%,var(--ag-card));box-shadow:inset 3px 0 0 var(--wc)}
+.ag-sw.c-house{background:color-mix(in srgb,var(--wc) 8%,var(--ag-card));border:1.5px dashed var(--wc)}
+.ag-sw.c-free{background:var(--ag-card2);border:1px solid var(--ag-line)}
+.ag-sw.c-tbd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ag-meal) 34%,var(--ag-card)) 0 3px,var(--ag-card) 3px 6px);box-shadow:inset 3px 0 0 var(--ag-meal)}
+
+/* grid (desktop: one row per day) */
+.ag-body{position:relative}
+.ag-grid{display:flex;flex-direction:column;gap:5px}
+.ag-axis,.ag-row{display:grid;grid-template-columns:64px minmax(0,1fr) 54px;gap:8px;align-items:stretch}
+.ag-axis{height:18px}
+.ag-ticks{position:relative}
+.ag-tk{position:absolute;left:calc(var(--s)*100%);top:0;bottom:0;width:0}
+.ag-tk em{position:absolute;left:0;transform:translateX(-50%);font:500 11px/18px var(--sans);font-style:normal;color:var(--ag-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ag-tk.odd em{display:none}
+.ag-fh{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ag-muted);text-align:center;line-height:18px;white-space:nowrap}
+.ag-dl{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:0;background:none;padding:0 8px;border-radius:12px;color:var(--ag-soft);
+  min-height:46px;font:inherit;cursor:pointer;text-align:left}
+.ag-dl b{font:600 11px/1.1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.ag-dl span{font:500 16px/1.1 var(--serif);color:var(--ag-ink);white-space:nowrap}
+.ag-dl:hover span{color:var(--gold)}
+.ag-axis .ag-dl{min-height:0}
+.ag-row.on .ag-dl{background:var(--ag-ink)}
+.ag-row.on .ag-dl b,.ag-row.on .ag-dl span{color:var(--ag-card)}
+.ag-track{position:relative;height:var(--h,46px);border-radius:12px;background-color:var(--ag-card2);border:1px solid var(--ag-line);overflow:hidden;
+  background-image:repeating-linear-gradient(to right,var(--ag-line) 0 1px,transparent 1px calc(100% / 20))}
+.ag-row.on .ag-track{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
+.ag-win{position:absolute;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);top:0;bottom:0;background:color-mix(in srgb,var(--ag-card) 62%,transparent);pointer-events:none}
+.ag-away{position:absolute;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);top:0;bottom:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ag-muted) 16%,transparent) 0 6px,transparent 6px 12px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ag-away em{font-size:11px;font-style:normal;color:var(--ag-muted);white-space:nowrap;padding:0 6px;background:var(--ag-card2);border-radius:6px}
+
+/* blocks */
+.ag-b{position:absolute;box-sizing:border-box;margin:0;padding:0 5px;border:0;border-radius:8px;cursor:pointer;font:inherit;
+  left:calc(var(--s)*100% + 1px);width:calc((var(--e) - var(--s))*100% - 2px);
+  top:calc(var(--l) / var(--n) * (100% - 6px) + 3px);height:calc((100% - 6px) / var(--n) - (var(--n) - 1) * 2px / var(--n));
+  background:color-mix(in srgb,var(--wc) 26%,var(--ag-card));box-shadow:inset 3px 0 0 var(--wc);
+  color:color-mix(in srgb,var(--wc) 40%,var(--ag-ink));display:flex;align-items:center;justify-content:center;
+  transition:transform var(--dur-1) var(--ease-out),filter var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out)}
+.ag-b.c-house{background:color-mix(in srgb,var(--wc) 7%,var(--ag-card));box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--wc) 70%,transparent)}
+.ag-b.c-travel{color:var(--ag-soft)}
+.ag-b.opt{background:color-mix(in srgb,var(--wc) 9%,var(--ag-card));box-shadow:none;border:1.5px dashed var(--wc)}
+.ag-b.tbd{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--wc) 26%,var(--ag-card)) 0 5px,var(--ag-card) 5px 10px)}
+.ag-b.cut{border-top-right-radius:0;border-bottom-right-radius:0}
+.ag-b:hover,.ag-b.sel{filter:saturate(1.2);z-index:2;box-shadow:inset 3px 0 0 var(--wc),0 0 0 2px var(--wc)}
+.ag-b.c-house:hover,.ag-b.c-house.sel,.ag-b.opt:hover,.ag-b.opt.sel{box-shadow:0 0 0 1px var(--wc)}
+.ag-b:active{transform:scale(.97)}
+.ag-b:focus-visible{outline:2px solid var(--ag-ink);outline-offset:1px;z-index:3}
+.ag-lab{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;overflow:hidden;white-space:nowrap;min-width:0}
+.ag-lab i{font-style:normal;font-size:12.5px;line-height:1;flex:none}
+.ag-meas .ag-lab{justify-content:flex-start;align-items:flex-start}
+.ag-lab b{font-size:12px;font-weight:500;line-height:1.15;color:inherit}
+.ag-b.star .ag-lab b::after{content:" \2605";color:var(--gold)}
+.ag-lab u{text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.03em;padding:1px 5px;border-radius:999px;background:color-mix(in srgb,var(--ag-card) 75%,transparent);color:var(--ag-soft);flex:none}
+.ag-b[data-fit^="lab"] .ag-lab i,.ag-b[data-fit^="ico"] .ag-lab b,.ag-b[data-fit="none"] .ag-lab,
+.ag-b[data-fit="full"] .ag-lab u,.ag-b[data-fit="lab"] .ag-lab u,.ag-b[data-fit="labns"] .ag-lab u,.ag-b[data-fit="ico"] .ag-lab u{display:none}
+.ag-b.star[data-fit$="ns"] .ag-lab b::after{content:none}
+
+/* now line */
+.ag-now{position:absolute;left:calc(var(--s)*100%);top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:var(--rose);z-index:4;pointer-events:none}
+.ag-now em{position:absolute;top:0;left:3px;font:600 9px/1 var(--sans);font-style:normal;color:#fff;background:var(--rose);padding:2px 4px;border-radius:4px;letter-spacing:.08em;text-transform:uppercase}
+
+/* free column */
+.ag-free{display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ag-soft);font-variant-numeric:tabular-nums}
+.ag-free b{font-weight:600;color:var(--ag-house)}
+.ag-free.home{color:var(--ag-muted)}
+
+/* tooltip */
+.ag-tip{position:absolute;z-index:6;max-width:320px;padding:11px 13px;border-radius:14px;background:#FDFAF3;border:1px solid var(--ag-line);
+  box-shadow:0 14px 30px -14px var(--ink-shadow);pointer-events:none;font-size:13.5px;line-height:1.45;color:var(--ag-soft)}
+.ag-tip[hidden]{display:none}
+.ag-tip.dock{position:relative;max-width:none;margin-top:10px;pointer-events:auto;left:auto!important;top:auto!important}
+.ag-tt{display:flex;gap:9px;align-items:flex-start}
+.ag-tt .ag-sw{margin-top:4px}
+.ag-tt b{display:block;font-weight:500;line-height:1.3;color:var(--ag-ink)}
+.ag-tm{display:block;font-size:12.5px;color:var(--ag-muted);margin-top:2px}
+.ag-tn{display:block;margin-top:4px}
+.ag-tw{display:block;margin-top:5px;font-size:12px;color:var(--ag-soft)}
+.ag-tw .ag-av{min-width:22px;height:20px;font-size:10px;margin-right:3px}
+.ag-tbdn{color:var(--rose);font-style:italic}
+.ag-go{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:0;background:var(--ag-ink);color:var(--ag-card);font:500 14px var(--sans);cursor:pointer}
+.ag-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--ag-muted)}
+.ag-hint-c{display:none}
+@media (hover:none),(pointer:coarse){.ag-hint-f{display:none}.ag-hint-c{display:inline}}
+.ag-hit{outline:2px solid var(--gold);outline-offset:6px;border-radius:10px;transition:outline-color .6s}
+
+/* phones: days become columns, time runs down */
+@media (max-width:600px){
+  .ag-wrap{padding:0 10px}
+  .ag-sum{padding:10px 12px;gap:8px}
+  .ag-h b{font-size:20px}
+  .ag-tot{font-size:12px;padding:4px 9px}
+  .ag-in{padding:0 8px 12px}
+  .ag-who{gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:0 -8px 10px;padding:0 8px 2px;scrollbar-width:none}
+  .ag-who::-webkit-scrollbar{display:none}
+  .ag-chip{flex:none;font-size:13px}
+  .ag-legend{gap:5px 10px;font-size:11.5px}
+  .ag-grid{display:grid;grid-template-columns:24px repeat(8,minmax(0,1fr));gap:3px}
+  .ag-axis,.ag-row{display:flex;flex-direction:column;gap:4px;height:auto;min-width:0}
+  .ag-dl{align-items:center;padding:4px 0;height:46px;min-height:46px}
+  .ag-dl b{font-size:9.5px;letter-spacing:.04em}
+  .ag-dl span{font-size:14px}
+  .ag-dl .ag-mo{display:none}
+  .ag-axis .ag-dl{height:46px}
+  .ag-ticks{height:560px}
+  .ag-tk{left:0;right:0;top:calc(var(--s)*100%);bottom:auto;height:0;width:auto}
+  .ag-tk em{left:auto;right:1px;transform:translateY(-50%);font-size:9px;line-height:1}
+  .ag-fh{font-size:8.5px;letter-spacing:0;height:26px;line-height:26px}
+  .ag-track{height:560px!important;border-radius:9px;background-image:repeating-linear-gradient(to bottom,var(--ag-line) 0 1px,transparent 1px calc(100% / 20))}
+  .ag-win{left:0;width:auto;right:0;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  .ag-away{left:0;right:0;width:auto;top:calc(var(--s)*100%);bottom:auto;height:calc((var(--e) - var(--s))*100%)}
+  .ag-away em{writing-mode:vertical-rl;padding:6px 0;font-size:10px}
+  .ag-b{padding:2px 1px;border-radius:6px;
+    top:calc(var(--s)*100% + 1px);height:calc((var(--e) - var(--s))*100% - 2px);
+    left:calc(var(--l) / var(--n) * (100% - 4px) + 2px);width:calc((100% - 4px) / var(--n) - (var(--n) - 1) * 1px / var(--n));
+    box-shadow:inset 0 3px 0 var(--wc)}
+  .ag-b:hover,.ag-b.sel{box-shadow:inset 0 3px 0 var(--wc),0 0 0 2px var(--wc)}
+  .ag-b.cut{border-radius:6px 6px 0 0}
+  .ag-lab{flex-direction:column;gap:2px;white-space:normal;text-align:center}
+  .ag-lab i{font-size:11.5px}
+  .ag-lab b{font-size:9px;line-height:1.1;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .ag-b.star .ag-lab b::after{content:none}
+  .ag-lab u{font-size:8.5px;padding:0 3px}
+  .ag-now{left:-1px;right:-1px;width:auto;top:calc(var(--s)*100%);bottom:auto;height:2px;margin:-1px 0 0}
+  .ag-now em{top:3px;left:1px;font-size:8px;padding:1px 3px}
+  .ag-free{height:26px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){.ag-car,.ag-b,.ag-chip{transition:none}.ag-b:active{transform:none}}
+</style>
+<script>/* v60 week grid: "The week, hour by hour" at the top of the Itinerary tab.
+   Modeled on the San Juan site's 95-weekgrid. One row per day (Sun Dec 27 – Sun Jan 3) on a 6 AM → 2 AM Mountain-time axis.
+   Every block carries WHO it's for, so the chart works per person:
+   - "Everyone": when the group splits (lessons vs Snowmass, the concert four, Jim's free ski days) the row stacks lanes,
+     and each partial block shows who's in it (initials).
+   - A person: only their blocks, one lane, and the Free column + total are THEIR free hours.
+   The view follows "Who are you?" (AspenWho) until you tap a chip; tapping only changes this chart.
+   Free = 9 AM–11 PM with nothing booked. House time and optional things count as free; gaps ≤30 min don't.
+   "Everyone" free = hours when all six are free at the same time. Flag p = personal routine (gym): only in that person's view.
+   Data lives in DATA below (hand-kept in sync with the day panels; itinerary edits do NOT flow here automatically).
+   Each block's ref = text in that day's .tl-title, used to jump to the stop. est:1 = end time is an estimate (tooltip shows ~).
+   Testing: ?now=2026-12-29T13:00 (Aspen time) shows the now line. Open/closed per device in localStorage 'aspenWeekGrid'. */
+(function(){
+var panel=document.getElementById('itinerary'); if(!panel) return;
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ls(k,v){try{if(arguments.length>1){localStorage.setItem(k,JSON.stringify(v));return v;}var x=localStorage.getItem(k);return x==null?null:JSON.parse(x);}catch(e){return null;}}
+
+var A0=6*60, A1=26*60, SPAN=A1-A0, W0=9*60, W1=23*60, GAP=30;
+var DAY0=Date.UTC(2026,11,27,7,0);  /* midnight Sun Dec 27, Mountain (UTC-7) */
+var ORDER=['griffin','marco','stella','ben','marcy','jim'];
+var PPL={griffin:['Griffin','G'],marco:['Marco','Mo'],stella:['Stella','S'],ben:['Ben','B'],marcy:['Marcy','Ma'],jim:['Jim','J']};
+var GROUPS={all:ORDER.join(' '),five:'griffin stella ben marcy jim',skiers:'griffin marco stella ben marcy',concert:'griffin marco stella ben',home2:'marcy jim',g3:'griffin ben marco'};
+var CATS={ski:'Skiing + lessons',act:'Activity',meal:'Sit-down meal',out:'Night out',travel:'Travel',house:'House / downtime'};
+var DAYS=[['Sun','27','Arrival','0'],['Mon','28','Snowmass','I'],['Tue','29','Ajax','II'],['Wed','30','Snowmobile','III'],['Thu','31','NYE','IV'],['Fri','1','Hot Springs','V'],['Sat','2','Family Ski','VI'],['Sun','3','Departure','VII']];
+
+/* [day, start, end, who, cat, label, icon, ref, detail, flags]   flags: s=star, e=est. end, o=optional, t=not booked yet; end may be > 24:00 */
+var DATA=[
+ [0,'7:30','9:58','marco','travel','UA 1891','✈️','Depart DFW','United UA 1891 · 8:30 AM CT MSP → 9:58 AM MT DEN · meet at baggage claim',''],
+ [0,'7:36','9:51','five','travel','AA 2357','✈️','Depart DFW','American AA 2357 · 8:36 AM CT DFW → 9:51 AM MT DEN',''],
+ [0,'9:58','10:30','all','travel','Suburban','🚙','Depart DFW','Bags, then the Suburban from the Turo host at DEN',''],
+ [0,'10:30','16:00','all','travel','Drive to Aspen|Drive','🚙','Drive to Aspen','I-70 W → CO-82 S · City Market in Glenwood Springs about 2 hrs in',''],
+ [0,'16:00','16:15','all','house','Check in','🏠','Check In','42 Nighthawk Drive · host walk-through, pick rooms',''],
+ [0,'16:15','17:00','griffin marco','act','FMS rentals','🎿','FMS Downtown','Four Mountain Sports Downtown, 520 E Durant · closes 5 PM',''],
+ [0,'16:15','18:45','stella ben marcy jim','house','House + hot tub|Hot tub','♨️','Check In','Unpack, hot tub',''],
+ [0,'17:00','18:45','griffin marco','house','House','🏠','Check In','Back up the hill with the gear','e'],
+ [0,'18:45','19:15','all','travel','Downtown','🚙','Head Downtown','Ride down together, park at the Rio Grande garage',''],
+ [0,'19:30','21:15','all','meal','Element 47','🍽️','Element 47','The Little Nell · table for 6 · booked','s'],
+ [0,'21:15','21:30','concert','travel','Walk','🚶','Walk to Belly Up','3-minute walk to Belly Up',''],
+ [0,'21:15','21:30','home2','travel','Home','🚙','Walk to Belly Up','Walk to the garage, drive the Suburban home',''],
+ [0,'21:30','24:30','concert','out','Cloonee','🎧','Cloonee','Belly Up · Cloonee on at 9:30 · 4 GA tickets · 21+','se'],
+
+ [1,'6:30','7:30','griffin','act','Gym','🏋️','Gym','ARC · 20–30 min lift, back by 7:30','p'],
+ [1,'8:45','9:45','marcy stella','travel','To Buttermilk','🚙','Lesson #1','Meet by 9:45 at the base of the Summit Express',''],
+ [1,'9:45','15:00','marcy stella','ski','Lesson #1','⛷️','Lesson #1','Buttermilk · First-Time group lesson, 10 AM–3 PM · lift, skis + helmet included','s'],
+ [1,'9:00','15:00','g3','ski','Snowmass','🏔️','→ Snowmass','Elk Camp Gondola up, Big Burn to warm up',''],
+ [1,'15:00','15:30','g3','act','Drop skis','🎿','Request Ajax Transfer','FMS Snowmass Base Village · request the transfer to FMS Downtown','e'],
+ [1,'17:00','18:30','all','house','Hot tub','♨️','Hot Tub','','e'],
+ [1,'20:00','22:00','all','meal','Casa Tua','🍽️','Casa Tua','403 S Galena · table for 6 · booked · 2-hour seating','s'],
+
+ [2,'6:30','7:30','griffin','act','Gym','🏋️','Gym','ARC · back by 7:30','p'],
+ [2,'8:30','9:45','marcy','travel','To Buttermilk','🚙','Lesson #2','',''],
+ [2,'9:45','15:00','marcy','ski','Lesson #2','⛷️','Lesson #2','Second and last lesson, same instructor · 10 AM–3 PM','s'],
+ [2,'9:45','15:00','stella','ski','Greens or rest|Greens','⛷️','Lesson #2','Stella’s free day: practice greens at Buttermilk at her own pace, or take an easy morning','o'],
+ [2,'9:00','9:30','g3','act','FMS pickup','🎿','Pick Up Skis','FMS Downtown, 520 E Durant · opens 9 AM',''],
+ [2,'9:30','12:30','g3','ski','Ajax','🏔️','→ Ajax','Silver Queen Gondola · Spar Gulch, Bell Mountain, Walsh’s',''],
+ [2,'12:30','13:30','g3','meal','Bonnie’s','🥨','Bonnie','Mid-mountain · get the apple strudel','e'],
+ [2,'13:30','14:45','g3','ski','Ajax','🏔️','→ Ajax','',''],
+ [2,'14:45','15:00','g3','act','Drop skis','🎿','Request Highlands Transfer','FMS Downtown · request Aspen Highlands for Dec 31',''],
+ [2,'15:00','16:30','all','out','Ajax Tavern','🍟','Ajax Tavern','Optional après at the gondola base · truffle fries, heated deck','oe'],
+ [2,'18:15','20:00','all','meal','Wild Fig','🍽️','Wild Fig','305 S Mill · 6 guests · booked','se'],
+
+ [3,'6:30','7:30','griffin','act','Gym','🏋️','Gym','ARC','p'],
+ [3,'8:00','8:45','all','house','Breakfast','🍳','Breakfast','Breakfast + layer up (the ranch gives out helmets only)',''],
+ [3,'8:45','9:30','all','travel','To the ranch','🚙','Depart for T-Lazy-7','',''],
+ [3,'9:30','13:00','all','act','Snowmobile','🛷','Snowmobile Tour','T-Lazy-7 Klondike Lunch · 3 doubles · booked · lunch included','se'],
+ [3,'13:00','13:30','all','travel','Back','🚙','Return to Aspen','Back in Aspen about 1:30',''],
+ [3,'13:30','14:30','all','house','Warm up','☕','Return to Aspen','',''],
+ [3,'14:30','17:30','all','act','Downtown','🖼️','Afternoon in Downtown','Galleries, the Aspen Art Museum (free), shops · gondola if it’s bluebird','se'],
+ [3,'20:00','22:00','all','meal','Monarch','🥩','The Monarch','411 S Monarch St · table for 6 · booked','se'],
+
+ [4,'6:30','7:30','griffin','act','Gym','🏋️','Gym','ARC · NYE hours 6 AM–4 PM','p'],
+ [4,'9:00','9:10','skiers','travel','Drive','🚙','Depart for Aspen Highlands','',''],
+ [4,'9:10','9:30','skiers','act','FMS pickup','🎿','FMS Highlands','FMS Highlands · Marcy + Stella pick up 1-day rentals here',''],
+ [4,'9:30','12:30','skiers','ski','Highlands','🏔️','Ski Aspen Highlands','Thunderbowl to start · Highland Bowl if you’re up for the hike',''],
+ [4,'12:30','13:30','skiers','meal','Merry-Go-Round|Lunch','🍔','Merry-Go-Round','Mid-mountain, walk-in','e'],
+ [4,'13:30','15:00','skiers','ski','Highlands','🏔️','Ski Aspen Highlands','',''],
+ [4,'15:00','15:20','skiers','act','Drop skis','🎿','Request Snowmass Transfer','FMS Highlands · request Snowmass for Jan 2','e'],
+ [4,'19:30','20:15','all','out','Torchlight + fireworks|Fireworks','🎆','Torchlight','Gondola Plaza · torchlight at dusk, fireworks at 8 (2025 times)','se'],
+ [4,'20:45','24:00','all','meal','Matsuhisa','🍣','Matsuhisa','Omakase · runs to about midnight','set'],
+ [4,'24:00','24:30','all','travel','Home','🚙','Happy New Year','Suburban (DD) or Uber XL · no free shuttles tonight','e'],
+
+ [5,'9:00','9:45','griffin','act','Gym','🏋️','Gym','ARC opens at 9 on New Year’s Day','p'],
+ [5,'9:45','11:00','all','house','Slow morning','🍳','Slow Morning','Pack swimsuits, towels, flip flops',''],
+ [5,'11:00','12:00','all','travel','To Glenwood','🚙','Depart for Glenwood','',''],
+ [5,'12:00','15:00','all','act','Iron Mountain|Springs','♨️','Iron Mountain','Hot springs · Quick Dip, up to 3 hours','s'],
+ [5,'15:00','16:00','all','travel','Back','🚙','Head Back','',''],
+ [5,'16:00','17:10','all','house','House','🏠','Head Back','Shower and change',''],
+ [5,'17:10','17:30','all','travel','Into town','🚙','Into Town','Rio Grande garage',''],
+ [5,'17:30','19:30','all','meal','French Alpine|Fondue','🫕','French Alpine','400 E Hopkins · booked','se'],
+
+ [6,'7:00','7:20','griffin','act','Workout','🏋️','Workout','20 minutes at the house (the ARC opens at 8:30 on Saturday)','p'],
+ [6,'8:50','9:00','skiers','act','FMS pickup','🎿','FMS Snowmass','',''],
+ [6,'9:00','12:00','skiers','ski','Snowmass','🏔️','Family Ski','Family ski · lower-mountain blues · split up as needed','s'],
+ [6,'12:00','13:00','skiers','meal','Lunch','🍲','Lunch · On-Mountain','The Cabin or Base Camp','e'],
+ [6,'13:00','15:00','skiers','ski','Snowmass','🏔️','Family Ski','',''],
+ [6,'15:00','15:30','skiers','act','Return rentals|Return','🎿','Return All Rentals','FMS Snowmass · Ben collects his own skis','e'],
+ [6,'20:30','22:30','all','meal','Betula','🍽️','Betula','525 E Cooper · booked','se'],
+ [6,'22:30','26:00','all','out','Late drinks','🍸','High Mountain Taxi','Optional · J-Bar or Bad Harriet · free High Mountain Taxi 12:30–2 AM','o'],
+
+ [7,'8:00','10:00','all','house','Pack up','🧳','Final Breakfast','Final breakfast, full sweep of every room',''],
+ [7,'10:00','10:30','all','house','Checkout','🔑','Checkout','',''],
+ [7,'10:30','12:30','all','travel','Drive','🚙','Depart for Denver','CO-82 N → I-70 E',''],
+ [7,'12:30','13:15','all','meal','Lunch','🥐','Lunch · Vail','Frisco or Vail Village','e'],
+ [7,'13:15','14:30','all','travel','Drive','🚙','Depart for Denver','',''],
+ [7,'14:30','14:45','all','travel','Return car','🚙','Arrive Denver','Return the Suburban to the Turo host',''],
+ [7,'14:45','16:22','five','travel','Airport','🛫','AA 1832','At the AA terminal by 2:45',''],
+ [7,'16:22','18:30','five','travel','AA 1832','✈️','AA 1832','4:22 PM MT DEN → 7:30 PM CT DFW',''],
+ [7,'14:45','18:00','marco','travel','Airport','🛫','AA 1832','A relaxed wait before United',''],
+ [7,'18:00','20:07','marco','travel','UA 2076','✈️','AA 1832','6:00 PM MT DEN → 9:07 PM CT MSP','']
+];
+function hm(v){var m=/^(\d{1,2}):(\d{2})$/.exec(v);return +m[1]*60+ +m[2];}
+var BLOCKS=DATA.map(function(r,i){var w=(GROUPS[r[3]]||r[3]).split(' ');
+  return {id:'agb'+i,di:r[0],a:hm(r[1]),b:hm(r[2]),who:w,cat:r[4],lab:r[5].split('|')[0],labs:r[5].split('|'),ico:r[6],ref:r[7],note:r[8],
+    star:r[9].indexOf('s')>=0,mine:r[9].indexOf('p')>=0,est:r[9].indexOf('e')>=0,opt:r[9].indexOf('o')>=0,tbd:r[9].indexOf('t')>=0};});
+var BY={}; BLOCKS.forEach(function(b){BY[b.id]=b;});
+
+function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60;return ((h+11)%12+1)+(mi?':'+(mi<10?'0':'')+mi:'')+(h<12?' AM':' PM');}
+function range(b){return fmt(b.a)+' – '+(b.est?'~':'')+fmt(b.b);}
+function hrs(x){var r=Math.round(x*2)/2;return (r%1?r.toFixed(1):String(r))+'h';}
+function pos(m){return Math.max(0,Math.min(1,(m-A0)/SPAN));}
+function vars(a,b,l,n){return '--s:'+pos(a).toFixed(4)+';--e:'+pos(b).toFixed(4)+';--l:'+(l||0)+';--n:'+(n||1);}
+function tickLab(m){var h=Math.floor(m/60)%24;return h===0?'12a':h===12?'12p':(h%12)+(h<12?'a':'p');}
+function isAll(b){return b.who.length===ORDER.length;}
+function whoTag(b){if(b.who.length<=3)return b.who.map(function(p){return PPL[p][1];}).join(' ');
+  return 'not '+ORDER.filter(function(p){return b.who.indexOf(p)<0;}).map(function(p){return PPL[p][1];}).join(' ');}
+function whoNames(b){return isAll(b)?'Everyone':b.who.map(function(p){return PPL[p][0];}).join(', ');}
+
+/* ---------- model for a view ('all' or a person) ---------- */
+function model(view){
+  return DAYS.map(function(D,di){
+    var bf=BLOCKS.filter(function(b){return b.di===di&&(view==='all'||b.who.indexOf(view)>=0);}),
+        bl=bf.filter(function(b){return view!=='all'||!b.mine;});
+    /* lanes: in Everyone, people who split stay on separate lanes */
+    var s=bl.slice().sort(function(x,y){return x.a-y.a||y.b-x.b;}),lanes=[],cl=[],cEnd=-1,maxN=1,out=[];
+    function close(){var n=0;cl.forEach(function(x){n=Math.max(n,x.l+1);});cl.forEach(function(x){x.n=n;});maxN=Math.max(maxN,n);cl=[];lanes=[];}
+    s.forEach(function(b){var x={b:b};
+      if(b.a>=cEnd){close();cEnd=-1;}
+      var l=0;while(lanes[l]!=null&&lanes[l]>b.a)l++;lanes[l]=b.b;x.l=l;cl.push(x);out.push(x);cEnd=Math.max(cEnd,b.b);});
+    close();
+    var on0=di===0?Math.min.apply(null,bl.map(function(b){return b.a;})):-Infinity;
+    var on1=di===DAYS.length-1?Math.max.apply(null,bl.map(function(b){return b.b;})):Infinity;
+    /* free: window minus booked time (not house, not optional), booked blocks ≤30 min apart merged.
+       In Everyone, any one person's booked block makes that time not-free (= all six free together). */
+    var bk=bf.filter(function(b){return b.cat!=='house'&&!b.opt;}).map(function(b){return [b.a,b.b];}).sort(function(p,q){return p[0]-q[0];}),mg=[];
+    bk.forEach(function(iv){var t=mg[mg.length-1];if(t&&iv[0]-t[1]<=GAP)t[1]=Math.max(t[1],iv[1]);else mg.push(iv.slice());});
+    var w0=Math.max(W0,on0),w1=Math.min(W1,on1),free=Math.max(0,w1-w0);
+    mg.forEach(function(iv){free-=Math.max(0,Math.min(iv[1],w1)-Math.max(iv[0],w0));});
+    return {di:di,D:D,items:out,n:maxN,on0:on0,on1:on1,free:Math.max(0,free)/60,home:di===DAYS.length-1};
+  });
+}
+
+/* ---------- DOM ---------- */
+var host=document.createElement('div'); host.className='wrap ag-wrap wh-ui';
+var det=document.createElement('details'); det.className='ag'; det.id='weekGrid';
+var saved=ls('aspenWeekGrid'); det.open=saved==null?true:!!saved;
+host.appendChild(det);
+var pick=null; /* null = follow AspenWho */
+function curView(){
+  if(pick) return pick;
+  var w=window.AspenWho&&AspenWho.get&&AspenWho.get();
+  return w&&PPL[w]?w:'all';
+}
+function me(){var w=window.AspenWho&&AspenWho.get&&AspenWho.get();return w&&PPL[w]?w:null;}
+
+var M=null,VIEW='all';
+function render(){
+  VIEW=curView(); M=model(VIEW);
+  var total=M.reduce(function(t,r){return t+(r.home?0:r.free);},0), you=me();
+  var h='<summary class="ag-sum"><span class="ag-h"><small>At a glance</small><b>The week, hour by hour</b></span>'+
+    '<span class="ag-tot" title="'+(VIEW==='all'?'Hours all six are free at once':'Free hours')+', 9 AM–11 PM, Dec 27–Jan 2"><b>'+hrs(total)+'</b> '+
+    (VIEW==='all'?'free together':(VIEW===you?'free for you':'free for '+esc(PPL[VIEW][0])))+'</span><span class="ag-car" aria-hidden="true">&#8964;</span></summary>';
+  h+='<div class="ag-in"><div class="ag-who" role="group" aria-label="Whose week">'+
+    '<button type="button" class="ag-chip all" data-agv="all" aria-pressed="'+(VIEW==='all')+'">Everyone</button>'+
+    ORDER.map(function(p){return '<button type="button" class="ag-chip" data-agv="'+p+'" aria-pressed="'+(VIEW===p)+'"><span class="ag-av">'+PPL[p][1]+'</span>'+PPL[p][0]+(p===you?' <em>(you)</em>':'')+'</button>';}).join('')+'</div>';
+  h+='<div class="ag-legend" aria-hidden="true">'+Object.keys(CATS).map(function(k){return '<span class="ag-lg"><i class="ag-sw c-'+k+'"></i>'+CATS[k]+'</span>';}).join('')+
+    '<span class="ag-lg"><i class="ag-sw c-tbd"></i>Not booked yet</span><span class="ag-lg"><i class="ag-sw c-free"></i>Free</span></div>';
+  h+='<div class="ag-body"><div class="ag-grid" role="list" aria-label="Time blocks per day">';
+  h+='<div class="ag-axis" aria-hidden="true"><div class="ag-dl"></div><div class="ag-ticks">';
+  for(var m=A0;m<=A1;m+=60) h+='<span class="ag-tk'+((m-A0)%120||m===A1?' odd':'')+'" style="--s:'+pos(m).toFixed(4)+'"><em>'+tickLab(m)+'</em></span>';
+  h+='</div><div class="ag-fh">'+(VIEW==='all'?'Together':'Free')+'</div></div>';
+  M.forEach(function(r){
+    var D=r.D;
+    h+='<div class="ag-row" role="listitem" data-di="'+r.di+'">';
+    h+='<button type="button" class="ag-dl" data-agday="'+r.di+'" aria-label="Open day '+D[3]+', '+D[0]+' '+D[1]+'"><b>'+D[0]+'</b><span><span class="ag-mo">'+(r.di>=5?'Jan ':'Dec ')+'</span>'+D[1]+'</span></button>';
+    h+='<div class="ag-track" style="--h:'+Math.max(46,r.n*24+6)+'px"><i class="ag-win" style="'+vars(W0,W1)+'" aria-hidden="true"></i>';
+    if(r.on0>A0) h+='<i class="ag-away" style="'+vars(A0,r.on0)+'" aria-hidden="true"><em>Home</em></i>';
+    if(r.on1<A1) h+='<i class="ag-away" style="'+vars(r.on1,A1)+'" aria-hidden="true"><em>Home</em></i>';
+    r.items.forEach(function(x){var b=x.b;
+      var tag=(VIEW==='all'&&!isAll(b))?'<u>'+esc(whoTag(b))+'</u>':'';
+      h+='<button type="button" class="ag-b c-'+b.cat+(b.star?' star':'')+(b.opt?' opt':'')+(b.tbd?' tbd':'')+(b.b>A1?' cut':'')+'" data-agid="'+b.id+'" data-who="'+(VIEW==='all'&&!isAll(b)?1:0)+'" style="'+vars(b.a,b.b,x.l,x.n)+'" '+
+        'aria-label="'+esc(b.lab+', '+range(b)+', '+whoNames(b)+(b.tbd?', not booked yet':''))+'"><span class="ag-lab"><i>'+b.ico+'</i><b>'+esc(b.lab)+'</b>'+tag+'</span></button>';
+    });
+    h+='</div><div class="ag-free'+(r.home?' home':'')+'" title="'+(r.home?'Travel day home':hrs(r.free)+(VIEW==='all'?' when all six are free':' free')+', 9 AM–11 PM')+'">'+(r.home?'—':'<b>'+hrs(r.free)+'</b>')+'</div></div>';
+  });
+  h+='</div><div class="ag-tip" role="status" aria-live="polite" hidden></div></div>';
+  h+='<p class="ag-note">Mountain time. Free = 9 AM–11 PM with nothing booked; house time and optional plans count as free. '+
+    (VIEW==='all'?'“Together” counts only the hours when all six are free at once; initials show who’s in a block when the group splits. ':'Showing only '+esc(PPL[VIEW][0])+'’s plans. ')+
+    (VIEW==='all'?'Personal routines (Griffin’s gym) show only in that person’s view. ':'')+'~ means an estimated end time. <span class="ag-hint-f">Hover a block for details, click to jump to it.</span><span class="ag-hint-c">Tap a block for details, tap again to jump to it.</span></p></div>';
+  det.innerHTML=h;
+  mark(); nowLine(); requestAnimationFrame(fit);
+}
+
+/* labels: icon+label+who → label+who → icon+label → label → icon → nothing, whichever fits */
+function fit(){
+  if(!det.open) return;
+  det.classList.add('ag-meas');
+  $$('.ag-b',det).forEach(function(el){
+    var lab=el.firstChild, txt=lab.querySelector('b'), b=BY[el.dataset.agid]; if(!b)return;
+    var tries=[];
+    if(el.getAttribute('data-who')==='1'){b.labs.forEach(function(v){tries.push(['fullw',v],['labw',v],['labwns',v]);});tries.push(['icow',b.labs[0]]);}
+    b.labs.forEach(function(v){tries.push(['full',v],['lab',v],['labns',v]);});
+    tries.push(['ico',b.labs[0]],['none',b.labs[0]]);
+    for(var i=0;i<tries.length;i++){el.setAttribute('data-fit',tries[i][0]);if(txt.textContent!==tries[i][1])txt.textContent=tries[i][1];if(tries[i][0]==='none')break;
+      if(lab.scrollWidth<=lab.clientWidth+1&&lab.scrollHeight<=lab.clientHeight+1)break;}
+  });
+  det.classList.toggle('ag-meas',false);
+}
+function mt(){var m=/[?&]now=([0-9T:\-]+)/.exec(location.search),t=Date.now();if(m){var v=Date.parse(m[1]+(m[1].length<=16?':00':'')+'-07:00');if(!isNaN(v))t=v;}return t;}
+function curDay(){var rel=(mt()-DAY0)/60000,di=Math.floor(rel/1440);if(rel-di*1440<120)di-=1;return di;}
+function mark(){var c=curDay();$$('.ag-row',det).forEach(function(r){var on=+r.dataset.di===c;r.classList.toggle('on',on);var b=r.querySelector('.ag-dl');if(b)b.setAttribute('aria-current',on?'date':'false');});}
+function nowLine(){
+  $$('.ag-now',det).forEach(function(n){n.remove();});
+  var rel=(mt()-DAY0)/60000,di=Math.floor(rel/1440),m=rel-di*1440;
+  if(m<120){di-=1;m+=1440;}
+  if(!M||di<0||di>=DAYS.length||m<A0||m>A1)return;
+  var r=M[di];if(m<r.on0||m>r.on1)return;
+  var tr=$('.ag-row[data-di="'+di+'"] .ag-track',det);if(!tr)return;
+  var n=document.createElement('i');n.className='ag-now';n.style.cssText='--s:'+pos(m).toFixed(4);n.setAttribute('aria-hidden','true');n.innerHTML='<em>now</em>';tr.appendChild(n);
+}
+
+/* tooltip */
+var hoverable=matchMedia('(hover:hover) and (pointer:fine)'), tipFor=null;
+function tipHTML(b){
+  var D=DAYS[b.di];
+  return '<div class="ag-tt"><span class="ag-sw c-'+(b.tbd?'tbd':b.cat)+'"></span><div><b>'+esc(b.lab)+(b.star?' <span style="color:var(--gold)">&#9733;</span>':'')+'</b>'+
+    '<span class="ag-tm">'+D[0]+' '+(b.di===5||b.di===6||b.di===7?'Jan':'Dec')+' '+D[1]+' · '+range(b)+' · '+(b.opt?'optional':CATS[b.cat].toLowerCase())+'</span>'+
+    (b.note?'<span class="ag-tn">'+esc(b.note)+'</span>':'')+
+    (b.tbd?'<span class="ag-tn ag-tbdn">Not booked yet: reserve Tue Dec 1 at 12:00 AM MT.</span>':'')+
+    '<span class="ag-tw">'+(isAll(b)?'Everyone':b.who.map(function(p){return '<span class="ag-av">'+PPL[p][1]+'</span>';}).join('')+' '+esc(whoNames(b)))+'</span></div></div>'+
+    (hoverable.matches?'':'<button type="button" class="ag-go" data-aggo="'+b.id+'">Open Day '+D[3]+' →</button>');
+}
+function showTip(el){
+  var tip=$('.ag-tip',det),body=$('.ag-body',det);if(!tip||!body)return;
+  tip.innerHTML=tipHTML(BY[el.dataset.agid]);tip.hidden=false;tipFor=el;
+  $$('.ag-b.sel',det).forEach(function(x){x.classList.remove('sel');});el.classList.add('sel');
+  if(!hoverable.matches){tip.classList.add('dock');return;}
+  tip.classList.remove('dock');
+  var br=body.getBoundingClientRect(),r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  var x=r.left-br.left+r.width/2-tw/2;x=Math.max(4,Math.min(br.width-tw-4,x));
+  var y=r.top-br.top-th-8;if(y<0)y=r.bottom-br.top+8;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){var tip=$('.ag-tip',det);if(tip)tip.hidden=true;tipFor=null;$$('.ag-b.sel',det).forEach(function(x){x.classList.remove('sel');});}
+
+/* jump: switch day via its tab, then put the stop under the bars and outline it */
+function openDay(di){var t=$('.daytab[data-day="d'+di+'"]');if(t)t.click();}
+function openStop(id){
+  var b=BY[id];if(!b)return;hideTip();openDay(b.di);
+  setTimeout(function(){
+    var p=document.getElementById('d'+b.di);if(!p)return;
+    var el=$$('.tl',p).filter(function(t){var x=t.querySelector('.tl-title');return x&&x.textContent.indexOf(b.ref)>=0;})[0];if(!el)return;
+    var tn=$('.topnav'),dn=$('.daynav'),off=(tn?tn.offsetHeight:52)+(dn?dn.offsetHeight:0)+16;
+    var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior='auto';
+    window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-off));
+    root.style.scrollBehavior=prev;
+    el.classList.remove('ag-hit');void el.offsetWidth;el.classList.add('ag-hit');setTimeout(function(){el.classList.remove('ag-hit');},2200);
+  },120);
+}
+det.addEventListener('click',function(e){
+  var g=e.target.closest('[data-aggo]');if(g){openStop(g.dataset.aggo);return;}
+  var v=e.target.closest('[data-agv]');if(v){pick=v.dataset.agv;hideTip();render();return;}
+  var dl=e.target.closest('[data-agday]');if(dl){openDay(+dl.dataset.agday);var dn=$('.daynav');if(dn){var y=dn.getBoundingClientRect().top+window.pageYOffset-((($('.topnav')||{}).offsetHeight)||52);window.scrollTo({top:y,behavior:'smooth'});}return;}
+  var b=e.target.closest('.ag-b');
+  if(!b){if(!e.target.closest('.ag-tip'))hideTip();return;}
+  if(hoverable.matches||e.detail===0||tipFor===b)openStop(b.dataset.agid);else showTip(b);
+});
+det.addEventListener('mouseover',function(e){if(!hoverable.matches)return;var b=e.target.closest('.ag-b');if(b&&b!==tipFor)showTip(b);});
+det.addEventListener('mouseleave',function(){if(hoverable.matches)hideTip();});
+det.addEventListener('focusin',function(e){var b=e.target.closest('.ag-b');if(b&&hoverable.matches)showTip(b);});
+det.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
+det.addEventListener('toggle',function(){ls('aspenWeekGrid',det.open);if(det.open)requestAnimationFrame(fit);else hideTip();});
+
+function place(){if(document.getElementById('weekGrid'))return;var hint=$('.daynav-hint',panel)||$('.daynav',panel);if(hint)panel.insertBefore(host,hint);}
+render();place();
+window.addEventListener('aspen:who',function(){pick=null;render();});
+window.addEventListener('aspen:who-ready',function(){if(!pick)render();});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#navlinks a'))setTimeout(function(){mark();requestAnimationFrame(fit);},60);},true);
+if(window.ResizeObserver){var rw=0;new ResizeObserver(function(en){var w=Math.round(en[0].contentRect.width);if(w!==rw){rw=w;hideTip();fit();}}).observe(det);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+setInterval(function(){if(!document.hidden){mark();nowLine();}},60000);
+window.AspenWeekGrid={render:render,view:function(v){pick=v||null;render();},model:model,data:BLOCKS};
 })();
 </script>
 
