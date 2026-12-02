@@ -4446,7 +4446,7 @@ body.gated .wh-fab{display:none;}
         <tr><td>When</td><td>Meet by <strong>9:45 AM at the base of the Summit Express chairlift</strong> &middot; 10 AM&ndash;3 PM &middot; allow 45 min before to get Aspen Card + gear</td></tr>
         <tr><td>Includes</td><td>Lift ticket, rental equipment, helmet and lesson (all in the package rate)</td></tr>
         <tr><td>Cost</td><td><strong>$484/day</strong> now ($516 list) &middot; sold as 1-Day or 3-Day, so Marcy books two 1-Day packages &middot; 3 lesson-days = <strong>~$1,452</strong></td></tr>
-        <tr><td>Book</td><td><span class="note-sans"><strong>Overdue &mdash; book now</strong> (groups max 5; free cancel or change 48+ hrs ahead) &middot; (877) 308-7859 &middot; ask for the same instructor for Marcy both days</span></td></tr>
+        <tr><td>Book</td><td><span class="badge confirmed">Booked</span> <span class="note-sans">Marcy Dec 28 + 29 &middot; Stella Dec 28 &middot; free cancel or change 48+ hrs ahead: (877) 365-7209 &middot; ask (877) 308-7859 for the same instructor for Marcy both days</span></td></tr>
       </table>
     </div>
   </div>
@@ -5270,7 +5270,7 @@ body.gated .wh-fab{display:none;}
   </div>
   <div id="bkApp" aria-live="polite">
     <noscript>
-      <p><b>Booked:</b> Element 47 (Sun Dec 27, 7:30 PM, 6 people), Casa Tua (Mon Dec 28, 8:00 PM, 6 people), Wild Fig (Tue Dec 29, 6:15 PM, 6 people), Monarch (Wed Dec 30, 8:00 PM), Sant Ambroeus (Thu Dec 31, 6:00 PM; waitlisted at Matsuhisa + Steakhouse 316), French Alpine Bistro (Fri Jan 1, 5:30 PM), Betula (Sat Jan 2, 8:30 PM), all lift tickets, all ski + snowboard rentals. <b>Still to book:</b> Buttermilk first-time lessons for Marcy (Dec 28 + 29) and Stella (Dec 28) &mdash; (877) 308-7859, book now &middot; Matsuhisa on Tue Dec 1 (12:00 AM MT) &middot; Ski clothes by Dec 13 &middot; Iron Mountain Hot Springs by Dec 15 &middot; Belly Up ticket transfers by Dec 20.</p>
+      <p><b>Booked:</b> Element 47 (Sun Dec 27, 7:30 PM, 6 people), Casa Tua (Mon Dec 28, 8:00 PM, 6 people), Wild Fig (Tue Dec 29, 6:15 PM, 6 people), Monarch (Wed Dec 30, 8:00 PM), Sant Ambroeus (Thu Dec 31, 6:00 PM; waitlisted at Matsuhisa + Steakhouse 316), French Alpine Bistro (Fri Jan 1, 5:30 PM), Betula (Sat Jan 2, 8:30 PM), all lift tickets, all ski + snowboard rentals, Buttermilk lessons (Marcy Dec 28 + 29, Stella Dec 28). <b>Still to book:</b> Ski clothes by Dec 13 &middot; Iron Mountain Hot Springs by Dec 15 &middot; Belly Up ticket transfers by Dec 20.</p>
     </noscript>
   </div>
 </div>
@@ -9095,10 +9095,10 @@ body.gated .wh-fab{display:none;}
      say   : the exact words / selections
      booked: true = already done (fixed, not a checkbox) */
   var TASKS=[
-    {id:'lessons', kind:'by', date:'2026-09-30', due:'late September', who:'Marcy', forWho:'Marcy + Stella',
-     title:'Book the Buttermilk ski lessons',
+    {id:'lessons', booked:true, kind:'by', date:'2026-09-30', due:'late September', who:'Marcy', forWho:'Marcy + Stella',
+     title:'Buttermilk ski lessons (booked)',
      when:'Marcy: Mon Dec 28 + Tue Dec 29 · Stella: Mon Dec 28',
-     why:'This was due in September. Groups are capped at 5 people and holiday week sells out.',
+     why:'Booked. Be at the base of the Summit Express chair (Buttermilk) by 9:45 AM each lesson day.',
      how:[{t:'tel',label:'Call (877) 308-7859',v:'+18773087859'},
           {t:'web',label:'Book online',v:'https://shop.aspensnowmass.com/l/ski-snowboard-lessons/group-lessons/p/max-5-adult-first-time-lessons'}],
      say:'On your phone: open the link → tap > to reach December → tap 28 → SKI → tap BUTTERMILK (it starts on Snowmass!) → 1-Day → check it says "1-Day Ski Buttermilk $484" → Add To Cart.\nDo it again for Stella (Dec 28) and for you on Dec 29.\nCheckout → sign in → put each lesson under the right name → pay.\nText Griffin: "Lessons booked, total $___." Keep the confirmation number to yourself.',
@@ -15162,7 +15162,7 @@ var OPT={showPartner:true, /* true = items only about your partner stay visible 
    Split (Nov 2026): Marcy books every reservation; Griffin = Belly Up transfer + house/car check; Marco = his flights (done). */
 var BOOK={
  wildfig:['all','marcy','Element 47 · Sun Dec 27, 7:30 PM × 6','booked','2026-11-16'],
- lessons:['marcy stella','marcy','Buttermilk lessons (Marcy Dec 28 + 29 · Stella Dec 28)','overdue · book now','2026-09-30'],
+ lessons:['marcy stella','marcy','Buttermilk lessons (Marcy Dec 28 + 29 · Stella Dec 28)','booked','2026-12-02'],
  marco:['marco','marco','Marco’s United flights','booked','2026-11-15'],
  marcogear:['marco','marco','Marco’s lift ticket + snowboard','bought','2026-11-18'],
  lifts:['griffin ben stella marcy','marcy','Lift tickets','bought','2026-11-16'],
